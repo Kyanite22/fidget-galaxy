@@ -1,58 +1,81 @@
-# GalaxyDesk
+<div align="center">
 
-A Windows desktop galaxy playground using pyglet and OpenGL 3.3. The scene is
-rendered by GPU shaders. Click or drag to emit glowing particles with optional
-short synthesized sounds. Particle movement uses integer fixed-point positions
-and velocities. GPU shader arithmetic uses floating point, as required by GLSL.
+#  Fidget Galaxy 
+
+*Windows desktop particle & shader playground*
+
+![Windows](https://shields.io)
+![OpenGL 3.3](https://shields.io)
+![Python](https://shields.io)
+
+</div>
+<div align="center">
+
+<br>
+
+<img width="70%" height="70%" alt="Screenshot 2026-12-27 010403" src="https://github.com/user-attachments/assets/db4cb1f3-d500-4b73-8e5e-07f54aac41bd" />
+
+</div>
+
+<br>
+
+
+A Windows desktop galaxy playground using pyglet and OpenGL 3.3, with visuals rendered directly by GPU shaders.
+
+Click or drag to emit glowing particles with optional short synthesized sounds. Particle movement uses deterministic integer fixed-point math, while GPU shader arithmetic uses floating point as required by GLSL.
+
+Because the visuals run on shaders and integer math, Fidget Galaxy stays light on system resources in the background:
+
+* **CPU:** ~0.3%
+* **Memory:** ~63 MB
+* **GPU:** ~0.7%
+
+This is a small project coded using Codex, just a bit of fun for anyone who likes fidgeting while on their PC :p
+
 
 ## Start
 
-Double-click **start.cmd**. On first launch it creates a local .venv and installs
-the pinned pyglet dependency from PyPI. Python 3.14 is preferred, or put a
-compatible Python on PATH. An OpenGL 3.3 capable graphics driver is required.
-The tested environment used Python 3.14 and an RTX 3080 Ti.
 
-The application attempts to pin its process to one available logical CPU on
-Windows. The HUD/console reports the result. Graphics execution still uses the GPU
-and driver processes are outside the application's affinity setting.
+Extract the `.7z` archive and double-click **`Fidget Galaxy-v0.1.0.exe`** (keep the `_internal` folder in the same directory). No Python required—this portable build bundles everything needed to run on Windows. *(Tested on Windows with Python 3.14 and an RTX 3080 Ti.)*
+
+The application attempts to pin its process to one available logical CPU on Windows. 
+The HUD/console reports the result. 
+Graphics execution still uses the GPU and driver processes are outside the application's affinity setting.
 
 ## Controls
 
 | Input | Action |
-|---|---|
-| Click | Emit a spark burst |
-| Hold / drag | Continuously emit sparks along the pointer path |
-| Space | Pause simulation |
-| M | Toggle sound |
-| C | Clear sparks |
-| F | Toggle 30 / 60 FPS target |
-| H | Toggle performance HUD |
-| Esc | Close |
+| :--- | :--- |
+| **Click** | Emit a spark burst |
+| **Hold / drag** | Continuously emit sparks along the pointer path |
+| **Hold right mouse** | Activate gravity attractor *(when enabled in Settings)* |
+| **Tab** | Open or close Settings menu |
+| **Space** | Pause simulation |
+| **M** | Toggle sound |
+| **C** | Clear sparks |
+| **F** | Toggle 30 / 60 FPS target |
+| **H** | Toggle performance HUD |
+| **Esc** | Close Settings menu or exit |
+
+<img width="35%" height="35%" alt="image" src="https://github.com/user-attachments/assets/72b29727-51bd-41cb-b0b7-c21677ae1a36" /> 
+
+### In-App Settings (`Tab`)
+Press **Tab** to toggle features and tweak visuals:
+* **Working Toggles:** Gravity attractor, Mouse particle trails, Galaxy customization (meh), Particle collisions (eh), System audio visualization, GPU timing breakdown, Performance dashboard.
+* **Planned / Placeholder Toggles:** Adaptive shader quality and Particle pooling, Visual presets *(not implemented yet)*.
+* **Adjustments:** Cycle **Presets**, adjust **Arms**, **Rotation**, and **Brightness**, toggle **FPS cap**, or toggle **Click sounds**.
+
 
 ## Performance
 
-The HUD shows frame interval, FPS, a 120-frame graph, CPU update and submission
-time, P95 work time, and the latest available asynchronous GPU scene time.
-GPU timing covers the background and sparks, excluding the HUD. CPU submission
-time measures command preparation and submission, not GPU completion. The graph
-and FPS use frame intervals including the frame cap. Work time excludes sleep.
+<img width="453" height="39" alt="image" src="https://github.com/user-attachments/assets/ed738d0a-5321-447a-a0a8-3ac440f94688" />
 
-Run from a terminal for a five-second synthetic load:
 
-    start.cmd --benchmark 5 --no-sound
+The HUD shows frame interval, FPS, a 120-frame graph, CPU update and time, P95 work time, and the latest available asynchronous GPU scene time. 
+GPU timing covers the background and sparks, excluding the HUD. CPU submission time measures command preparation and submission, not GPU completion. 
+The graph and FPS use frame intervals including the frame cap.
 
-Limit particles or export per-frame measurements:
+Run from a terminal for a five-second synthetic load *(not currently working)*:
 
-    start.cmd --limit 500 --fps 30
-    start.cmd --trace frame-times.csv
-
-The trace is opt-in and overwrites the named CSV. GPU time can lag several frames
-because queries are read without blocking. Trace writes add some overhead.
-The benchmark creates repeated bursts and reports work-time mean and P95.
-
-## Tests
-
-    start.cmd --self-test
-
-No startup entry is created. Delete .venv to remove the local dependency
-environment. Temporary sound files are removed when the application exits.
+```cmd
+start.cmd --benchmark 5 --no-sound
