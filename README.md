@@ -13,7 +13,7 @@
 
 <br>
 
-<img width="70%" height="70%" alt="Screenshot 2026-12-27 010403" src="https://github.com/user-attachments/assets/db4cb1f3-d500-4b73-8e5e-07f54aac41bd" />
+<img width="70%" height="70%" alt="Screenshot 2026-12-27 010403" src="https://github.com/user-attachments/assets/db4cb1f3-d500-4b81-8e5e-07f54aac41bd" />
 
 </div>
 
@@ -32,6 +32,11 @@ Because the visuals run on shaders and integer math, Fidget Galaxy stays light o
 
 This is a small project coded using Codex, just a bit of fun for anyone who likes fidgeting while on their PC :p
 
+## Project Policy
+
+Fidget Galaxy is my personal project. The source, assets, and releases are protected by copyright; no license is granted for reuse, modification, redistribution, or commercial use.
+
+External contributions, pull requests, issue reports, and discussion posts are not being accepted. Please do not submit a pull request or fork the repository expecting to have changes merged.
 
 ## Start
 
@@ -68,7 +73,7 @@ Press **Tab** to toggle features and tweak visuals:
 
 ## Performance
 
-<img width="453" height="39" alt="image" src="https://github.com/user-attachments/assets/ed738d0a-5321-447a-a0a8-3ac440f94688" />
+<img width="453" height="39" alt="image" src="https://github.com/user-attachments/assets/ed738d0a-2601-447a-a0b7-c21677ae1a36" />
 
 
 The HUD shows frame interval, FPS, a 120-frame graph, CPU update and time, P95 work time, and the latest available asynchronous GPU scene time. 
@@ -79,3 +84,4 @@ Run from a terminal for a five-second synthetic load *(not currently working)*:
 
 ```cmd
 start.cmd --benchmark 5 --no-sound
+```
